@@ -1,4 +1,4 @@
-/* ==========================================================================
+﻿/* ==========================================================================
    ALEBRIJES DE OAXACA · FUERZAS BÁSICAS
    Sistema de diseño institucional
    Paleta institucional: naranja #FF6600 + negro #050505 (sin cambios)
@@ -11,17 +11,14 @@
    06. Hero
    07. Botones, chips y etiquetas
    08. Paneles y tarjetas
-   09. Cifras oficiales
-   10. Comparativo de montos
-   11. Proceso / cronología
-   12. Datos bancarios y portapapeles
-   13. Plataforma de alto rendimiento (mockup)
-   14. Listas y checklists
-   15. Tabla institucional
-   16. Páginas específicas
-   17. Pie institucional
-   18. Animaciones
-   19. Responsive
+   09. Fichas institucionales
+   10. Nota breve institucional
+   11. Panel de pago
+   12. Listas y checklists
+   13. Páginas específicas
+   14. Pie institucional
+   15. Animaciones
+   16. Responsive
    ========================================================================== */
 
 /* ==========================================================================
@@ -78,7 +75,7 @@
     /* Estructura */
     --container: 1200px;
     --gutter: 24px;
-    --header-h: 128px;
+    --header-h: 84px;
     --ease: cubic-bezier(0.4, 0, 0.2, 1);
 }
 
@@ -337,62 +334,9 @@ strong {
     z-index: 900;
 }
 
-/* Barra superior */
-.topbar {
-    background: #000;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-}
-
-.topbar-inner {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    min-height: 36px;
-    padding-top: 6px;
-    padding-bottom: 6px;
-}
-
-.topbar-item {
-    display: inline-flex;
-    align-items: center;
-    gap: 9px;
-    font-size: 0.72rem;
-    letter-spacing: 1.6px;
-    text-transform: uppercase;
-    color: var(--text-muted);
-}
-
-.topbar-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--primary-color);
-    box-shadow: 0 0 0 3px rgba(255, 102, 0, 0.15);
-}
-
-.topbar-list {
-    display: flex;
-    align-items: center;
-    gap: 22px;
-    font-size: 0.72rem;
-    letter-spacing: 1.4px;
-    text-transform: uppercase;
-    color: var(--text-dim);
-}
-
-.topbar-list a {
-    color: var(--text-muted);
-    transition: color 0.25s var(--ease);
-}
-
-.topbar-list a:hover {
-    color: var(--primary-color);
-}
-
 /* Barra de navegación */
 .nav-menu {
-    background: rgba(5, 5, 5, 0.92);
+    background: rgba(5, 5, 5, 0.94);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
     border-bottom: 1px solid var(--border-subtle);
@@ -403,19 +347,19 @@ strong {
     align-items: center;
     justify-content: space-between;
     gap: 20px;
-    min-height: 76px;
+    min-height: 84px;
 }
 
 .brand {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 13px;
     flex-shrink: 0;
 }
 
 .brand-mark {
-    width: 44px;
-    height: 44px;
+    width: 48px;
+    height: 48px;
     object-fit: contain;
 }
 
@@ -427,9 +371,9 @@ strong {
 
 .brand-name {
     font-family: var(--font-heading);
-    font-size: 1.02rem;
+    font-size: 1.12rem;
     font-weight: 600;
-    letter-spacing: 1.6px;
+    letter-spacing: 1.8px;
     text-transform: uppercase;
     color: #fff;
 }
@@ -799,56 +743,64 @@ strong {
 .grid-layout {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 22px;
+    gap: 18px;
 }
 
+/* Tarjeta: superficie plana, borde fino y acento solo al interactuar */
 .card {
     position: relative;
     display: flex;
     flex-direction: column;
-    background: linear-gradient(160deg, rgba(22, 22, 24, 0.94), rgba(10, 10, 11, 0.94));
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.012));
     border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-lg);
-    padding: 30px 26px;
+    border-radius: var(--radius-md);
+    padding: 26px 24px;
     overflow: hidden;
-    box-shadow: var(--shadow-sm);
-    transition: transform 0.35s var(--ease), border-color 0.35s var(--ease), box-shadow 0.35s var(--ease);
+    transition: transform 0.3s var(--ease), border-color 0.3s var(--ease), background 0.3s var(--ease),
+        box-shadow 0.3s var(--ease);
 }
 
-.card::before {
+.card::after {
     content: '';
     position: absolute;
     top: 0;
     left: 0;
     width: 100%;
-    height: 3px;
-    background: linear-gradient(90deg, var(--primary-color), transparent);
+    height: 2px;
+    background: var(--primary-color);
     opacity: 0;
-    transition: opacity 0.3s;
+    transition: opacity 0.3s var(--ease);
 }
 
 .card:hover {
-    transform: translateY(-5px);
-    border-color: var(--primary-border);
-    box-shadow: var(--shadow-lg);
+    transform: translateY(-4px);
+    border-color: rgba(255, 102, 0, 0.35);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.018));
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5);
 }
 
-.card:hover::before {
+.card:hover::after {
     opacity: 1;
 }
 
 .card-icon {
     color: var(--primary-color);
-    margin-bottom: 18px;
-    width: 52px;
-    height: 52px;
+    margin-bottom: 16px;
+    width: 44px;
+    height: 44px;
     display: flex;
     align-items: center;
     justify-content: center;
-    border-radius: var(--radius-md);
-    background: var(--primary-soft-2);
-    border: 1px solid var(--primary-border);
+    border-radius: 10px;
+    background: rgba(255, 102, 0, 0.09);
+    border: 1px solid rgba(255, 102, 0, 0.22);
     flex-shrink: 0;
+    transition: background 0.3s var(--ease), border-color 0.3s var(--ease);
+}
+
+.card:hover .card-icon {
+    background: rgba(255, 102, 0, 0.16);
+    border-color: rgba(255, 102, 0, 0.4);
 }
 
 .card-body {
@@ -858,17 +810,17 @@ strong {
 }
 
 .card h3 {
-    font-size: 1.22rem;
+    font-size: 1.06rem;
     text-transform: uppercase;
-    letter-spacing: 1px;
+    letter-spacing: 1.2px;
     color: #fff;
-    margin-bottom: 10px;
+    margin-bottom: 9px;
 }
 
 .card-description {
     color: var(--text-muted);
-    font-size: 0.93rem;
-    line-height: 1.65;
+    font-size: 0.9rem;
+    line-height: 1.7;
 }
 
 .card-note {
@@ -929,357 +881,185 @@ strong {
 }
 
 /* ==========================================================================
-   09. CIFRAS OFICIALES
+   09. FICHAS INSTITUCIONALES
    ========================================================================== */
-.stat-row {
+.fichas {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 1px;
-    background: var(--border-subtle);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-lg);
-    overflow: hidden;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    border-top: 1px solid var(--border-subtle);
+    padding-top: 26px;
+    margin-bottom: 28px;
 }
 
-.stat {
-    background: linear-gradient(160deg, rgba(18, 18, 20, 0.96), rgba(8, 8, 9, 0.96));
-    padding: 26px 22px;
+.ficha {
+    padding-right: 30px;
 }
 
-.stat-label {
+.ficha + .ficha {
+    border-left: 1px solid var(--border-subtle);
+    padding-left: 30px;
+}
+
+.ficha-label {
     display: block;
     font-family: var(--font-heading);
-    font-size: 0.7rem;
+    font-size: 0.72rem;
     font-weight: 500;
-    letter-spacing: 2.4px;
+    letter-spacing: 2.2px;
     text-transform: uppercase;
-    color: var(--text-dim);
-    margin-bottom: 12px;
-}
-
-.stat-value {
-    display: block;
-    font-family: var(--font-heading);
-    font-size: clamp(1.5rem, 2.6vw, 2.1rem);
-    font-weight: 500;
-    line-height: 1.05;
-    color: #fff;
-    font-variant-numeric: tabular-nums;
-    margin-bottom: 8px;
-}
-
-.stat-value .unit {
-    font-size: 0.9rem;
-    color: var(--text-muted);
-    font-weight: 400;
-    margin-left: 4px;
-}
-
-.stat--accent .stat-value {
     color: var(--primary-color);
+    margin-bottom: 7px;
 }
 
-.stat-note {
-    font-size: 0.8rem;
+.ficha-text {
+    font-size: 0.88rem;
     color: var(--text-muted);
-    line-height: 1.5;
+    line-height: 1.65;
+}
+
+.ficha-text strong {
+    color: #fff;
 }
 
 /* ==========================================================================
-   10. COMPARATIVO DE MONTOS
+   10. NOTA BREVE INSTITUCIONAL
    ========================================================================== */
-.compare-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 20px;
-    margin-bottom: 22px;
-}
-
-.compare-card {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    padding: 30px 28px;
-    border-radius: var(--radius-lg);
-    border: 1px solid var(--border-subtle);
-    background: linear-gradient(160deg, rgba(20, 20, 22, 0.94), rgba(10, 10, 11, 0.94));
-    overflow: hidden;
-}
-
-.compare-card--apoyo {
-    border-color: var(--primary-border);
-    background: linear-gradient(160deg, rgba(35, 28, 22, 0.96), rgba(13, 11, 9, 0.96));
-    box-shadow: var(--shadow-accent);
-}
-
-.compare-ribbon {
-    position: absolute;
-    top: 0;
-    right: 0;
-    background: var(--primary-color);
-    color: #000;
-    font-family: var(--font-heading);
-    font-size: 0.68rem;
-    font-weight: 700;
-    letter-spacing: 1.6px;
-    text-transform: uppercase;
-    padding: 6px 16px;
-    border-bottom-left-radius: var(--radius-sm);
-}
-
-.compare-label {
-    font-family: var(--font-heading);
-    font-size: 0.76rem;
-    font-weight: 500;
-    letter-spacing: 2.6px;
-    text-transform: uppercase;
-    color: var(--text-dim);
-}
-
-.compare-amount {
-    font-family: var(--font-heading);
-    font-size: clamp(2.1rem, 4vw, 2.9rem);
-    font-weight: 500;
-    line-height: 1;
-    color: #fff;
-    font-variant-numeric: tabular-nums;
-}
-
-.compare-amount .unit {
-    font-size: 1rem;
-    color: var(--text-muted);
-    font-weight: 400;
-    margin-left: 6px;
-}
-
-.compare-card--apoyo .compare-amount {
-    color: var(--primary-color);
-}
-
-.compare-period {
-    font-size: 0.78rem;
-    letter-spacing: 1.6px;
-    text-transform: uppercase;
-    color: var(--text-dim);
-    margin-top: -8px;
-}
-
-.compare-desc {
-    font-size: 0.9rem;
-    color: var(--text-muted);
-    line-height: 1.6;
-    padding-top: 14px;
-    border-top: 1px solid var(--border-subtle);
-}
-
-.compare-list {
-    display: flex;
-    flex-direction: column;
-    gap: 9px;
-    margin-top: 2px;
-}
-
-.compare-list li {
+.nota-breve {
     display: flex;
     align-items: flex-start;
-    gap: 10px;
-    font-size: 0.86rem;
-    color: var(--text-muted);
+    gap: 14px;
+    background: rgba(255, 102, 0, 0.055);
+    border: 1px solid rgba(255, 102, 0, 0.22);
+    border-left: 2px solid var(--primary-color);
+    border-radius: 0 var(--radius-md) var(--radius-md) 0;
+    padding: 16px 20px;
+    text-align: left;
+    max-width: 680px;
 }
 
-.compare-list li::before {
-    content: '';
-    width: 6px;
-    height: 6px;
-    margin-top: 8px;
-    border-radius: 50%;
-    background: var(--primary-color);
+.nota-breve-icon {
     flex-shrink: 0;
-}
-
-.compare-saving {
+    width: 34px;
+    height: 34px;
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 12px;
-    flex-wrap: wrap;
-    background: var(--primary-soft);
-    border: 1px solid var(--primary-border);
-    border-radius: var(--radius-md);
-    padding: 16px 22px;
-    font-family: var(--font-heading);
-    font-size: 0.92rem;
-    letter-spacing: 1.4px;
-    text-transform: uppercase;
+    background: rgba(255, 102, 0, 0.12);
+    border-radius: 50%;
     color: var(--primary-color);
-    text-align: center;
 }
 
-/* Nota institucional destacada */
-.nota-apoyo {
+.nota-breve-title {
+    font-family: var(--font-heading);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+    color: #fff;
+    margin-bottom: 4px;
+}
+
+.nota-breve p {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+}
+
+.nota-breve strong {
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+/* ==========================================================================
+   11. PANEL DE PAGO
+   ========================================================================== */
+.pago-panel {
+    display: flex;
+    align-items: stretch;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.012));
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+}
+
+.pago-col {
     display: flex;
     align-items: flex-start;
     gap: 16px;
-    background: rgba(255, 102, 0, 0.07);
-    border: 1px solid var(--primary-border);
-    border-left: 3px solid var(--primary-color);
-    border-radius: var(--radius-md);
-    padding: 20px 22px;
-    margin-top: 22px;
+    padding: 24px 28px;
+    flex: 1;
 }
 
-.nota-apoyo-icon {
+.pago-col--cuenta {
+    flex-direction: column;
+    gap: 0;
+    justify-content: center;
+    background: rgba(255, 102, 0, 0.035);
+}
+
+.pago-icon {
     flex-shrink: 0;
-    width: 42px;
-    height: 42px;
+    width: 46px;
+    height: 46px;
+    background: rgba(255, 102, 0, 0.09);
+    border: 1px solid rgba(255, 102, 0, 0.22);
+    border-radius: 12px;
     display: flex;
     align-items: center;
     justify-content: center;
-    background: var(--primary-soft);
-    border-radius: 50%;
     color: var(--primary-color);
 }
 
-.nota-apoyo-title {
+.pago-label {
     font-family: var(--font-heading);
-    font-size: 1.02rem;
-    letter-spacing: 1.2px;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 2.4px;
     text-transform: uppercase;
-    color: #fff;
-    margin-bottom: 5px;
+    color: var(--primary-color);
+    margin-bottom: 8px;
 }
 
-.nota-apoyo p {
-    font-size: 0.92rem;
+.pago-desc {
+    font-size: 0.9rem;
     color: var(--text-muted);
     line-height: 1.6;
 }
 
-/* ==========================================================================
-   11. PROCESO / CRONOLOGÍA
-   ========================================================================== */
-.timeline {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 0;
-    counter-reset: step;
-}
-
-.timeline-item {
-    position: relative;
-    padding: 26px 22px 0 0;
-}
-
-.timeline-item::before {
-    content: '';
-    position: absolute;
-    top: 11px;
-    left: 0;
-    right: 0;
-    height: 1px;
-    background: var(--border-subtle);
-}
-
-.timeline-item::after {
-    content: '';
-    position: absolute;
-    top: 6px;
-    left: 0;
-    width: 11px;
-    height: 11px;
-    border-radius: 50%;
-    background: var(--primary-color);
-    box-shadow: 0 0 0 4px rgba(255, 102, 0, 0.15);
-}
-
-.timeline-date {
-    display: block;
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    letter-spacing: 1.4px;
-    text-transform: uppercase;
-    color: var(--primary-color);
-    margin-bottom: 8px;
-}
-
-.timeline-title {
-    font-family: var(--font-heading);
-    font-size: 1.02rem;
-    letter-spacing: 1px;
-    text-transform: uppercase;
+.pago-banco {
+    font-size: 0.9rem;
     color: #fff;
-    margin-bottom: 6px;
+    margin-bottom: 12px;
 }
 
-.timeline-item p {
-    font-size: 0.86rem;
-    line-height: 1.6;
-}
-
-/* ==========================================================================
-   12. DATOS BANCARIOS Y PORTAPAPELES
-   ========================================================================== */
-.datos-block {
-    display: grid;
-    grid-template-columns: 1.1fr 1fr;
-    gap: 0;
-    border-radius: var(--radius-lg);
-    overflow: hidden;
-    border: 1px solid var(--border-subtle);
-    background: linear-gradient(160deg, rgba(20, 20, 22, 0.95), rgba(9, 9, 10, 0.95));
-}
-
-.datos-left {
-    padding: clamp(24px, 3vw, 34px);
-    border-right: 1px solid var(--border-subtle);
-}
-
-.datos-right {
-    padding: clamp(24px, 3vw, 34px);
-    background: var(--primary-soft-2);
-}
-
-.datos-label {
-    font-family: var(--font-heading);
-    font-size: 0.72rem;
-    font-weight: 500;
-    letter-spacing: 2.6px;
-    text-transform: uppercase;
-    color: var(--primary-color);
-    margin-bottom: 8px;
-}
-
-.datos-banco {
-    font-size: 1rem;
-    color: #fff;
-    margin-bottom: 16px;
-}
-
-.datos-banco strong {
-    color: var(--primary-color);
-}
-
-.cuenta-row {
+.pago-clabe-row {
     display: flex;
     align-items: center;
     gap: 12px;
-    background: rgba(0, 0, 0, 0.45);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-md);
-    padding: 14px 16px;
+    flex-wrap: wrap;
 }
 
-.cuenta-numero {
+.pago-clabe {
     font-family: var(--font-mono);
-    font-size: clamp(0.95rem, 1.6vw, 1.2rem);
+    font-size: clamp(0.95rem, 1.5vw, 1.15rem);
     font-weight: 500;
     letter-spacing: 2px;
     color: #fff;
     font-variant-numeric: tabular-nums;
-    flex: 1;
-    min-width: 0;
-    word-break: break-all;
+}
+
+.pago-nota {
+    font-size: 0.78rem;
+    color: var(--text-dim);
+    line-height: 1.55;
+    margin-top: 12px;
+}
+
+.pago-divider {
+    width: 1px;
+    background: var(--border-subtle);
+    margin: 22px 0;
 }
 
 .copy-btn {
@@ -1287,8 +1067,8 @@ strong {
     display: inline-flex;
     align-items: center;
     gap: 7px;
-    background: var(--primary-soft);
-    border: 1px solid var(--primary-border);
+    background: rgba(255, 102, 0, 0.1);
+    border: 1px solid rgba(255, 102, 0, 0.3);
     color: var(--primary-color);
     padding: 9px 14px;
     border-radius: var(--radius-sm);
@@ -1314,328 +1094,7 @@ strong {
     border-color: #22c55e;
     color: #000;
 }
-
-.datos-nota {
-    font-size: 0.85rem;
-    color: var(--text-muted);
-    line-height: 1.65;
-}
-
-.datos-nota strong {
-    color: #fff;
-}
-
-.datos-meta {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-}
-
-.datos-meta-item {
-    display: flex;
-    align-items: flex-start;
-    gap: 12px;
-}
-
-.datos-meta-icon {
-    flex-shrink: 0;
-    width: 34px;
-    height: 34px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: var(--primary-soft);
-    border: 1px solid var(--primary-border);
-    border-radius: var(--radius-sm);
-    color: var(--primary-color);
-}
-
-.datos-meta-label {
-    display: block;
-    font-family: var(--font-heading);
-    font-size: 0.68rem;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: var(--text-dim);
-    margin-bottom: 3px;
-}
-
-.datos-meta-value {
-    display: block;
-    font-size: 0.92rem;
-    color: #fff;
-    font-weight: 500;
-}
-
-/* ==========================================================================
-   13. PLATAFORMA DE ALTO RENDIMIENTO (MOCKUP)
-   ========================================================================== */
-.plataforma-block {
-    display: grid;
-    grid-template-columns: 0.85fr 1.15fr;
-    gap: 0;
-    border: 1px solid var(--primary-border);
-    border-radius: var(--radius-xl);
-    overflow: hidden;
-    background: linear-gradient(135deg, rgba(22, 18, 14, 0.98), rgba(9, 8, 7, 0.98));
-    box-shadow: var(--shadow-lg);
-}
-
-.plataforma-info {
-    padding: clamp(26px, 3.2vw, 40px);
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    border-right: 1px solid var(--border-subtle);
-}
-
-.plataforma-label {
-    font-family: var(--font-heading);
-    font-size: 0.72rem;
-    font-weight: 500;
-    letter-spacing: 2.8px;
-    text-transform: uppercase;
-    color: var(--primary-color);
-}
-
-.plataforma-title {
-    font-family: var(--font-heading);
-    font-size: clamp(1.3rem, 2.4vw, 1.7rem);
-    text-transform: uppercase;
-    letter-spacing: 1.4px;
-    color: #fff;
-    line-height: 1.2;
-}
-
-.plataforma-desc {
-    font-size: 0.92rem;
-    color: var(--text-muted);
-    line-height: 1.7;
-}
-
-.plataforma-features {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    margin-top: 4px;
-}
-
-.plat-feat {
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-    font-size: 0.85rem;
-    color: var(--text-muted);
-    padding: 10px 12px;
-    background: var(--surface-1);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-sm);
-}
-
-.plat-feat svg {
-    flex-shrink: 0;
-    margin-top: 2px;
-    color: var(--primary-color);
-}
-
-/* Mockup de la plataforma */
-.dash {
-    background: #0B0B0C;
-    padding: clamp(16px, 2vw, 26px);
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-}
-
-.dash-chrome {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    background: #141416;
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-md) var(--radius-md) 0 0;
-    padding: 10px 14px;
-}
-
-.dash-dots {
-    display: flex;
-    gap: 5px;
-}
-
-.dash-dots span {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--surface-3);
-}
-
-.dash-dots span:first-child {
-    background: rgba(255, 102, 0, 0.75);
-}
-
-.dash-url {
-    font-family: var(--font-mono);
-    font-size: 0.66rem;
-    letter-spacing: 0.6px;
-    color: var(--text-dim);
-    background: rgba(0, 0, 0, 0.5);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-pill);
-    padding: 4px 12px;
-    margin-left: auto;
-}
-
-.dash-body {
-    display: grid;
-    grid-template-columns: 132px 1fr;
-    gap: 14px;
-    background: #141416;
-    border: 1px solid var(--border-subtle);
-    border-top: none;
-    border-radius: 0 0 var(--radius-md) var(--radius-md);
-    padding: 16px;
-}
-
-.dash-side {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    border-right: 1px solid var(--border-subtle);
-    padding-right: 14px;
-}
-
-.dash-side-item {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 0.68rem;
-    letter-spacing: 0.8px;
-    text-transform: uppercase;
-    color: var(--text-dim);
-    padding: 7px 8px;
-    border-radius: var(--radius-sm);
-}
-
-.dash-side-item.active {
-    background: var(--primary-soft);
-    color: var(--primary-color);
-    font-weight: 600;
-}
-
-.dash-side-dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: currentColor;
-    flex-shrink: 0;
-}
-
-.dash-main {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    min-width: 0;
-}
-
-.dash-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    flex-wrap: wrap;
-}
-
-.dash-title {
-    font-family: var(--font-heading);
-    font-size: 0.95rem;
-    letter-spacing: 1.2px;
-    text-transform: uppercase;
-    color: #fff;
-}
-
-.dash-tiles {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 10px;
-}
-
-.dash-tile {
-    background: rgba(255, 255, 255, 0.035);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-sm);
-    padding: 12px;
-}
-
-.dash-tile-label {
-    display: block;
-    font-family: var(--font-heading);
-    font-size: 0.58rem;
-    letter-spacing: 1.6px;
-    text-transform: uppercase;
-    color: var(--text-dim);
-    margin-bottom: 6px;
-}
-
-.dash-tile-value {
-    display: block;
-    font-family: var(--font-mono);
-    font-size: 1.15rem;
-    font-weight: 500;
-    color: #fff;
-    font-variant-numeric: tabular-nums;
-}
-
-.dash-tile-value .unit {
-    font-size: 0.68rem;
-    color: var(--text-muted);
-}
-
-.dash-tile-foot {
-    display: block;
-    margin-top: 8px;
-    height: 4px;
-    border-radius: 2px;
-    background: rgba(255, 255, 255, 0.08);
-    overflow: hidden;
-}
-
-.dash-tile-foot span {
-    display: block;
-    height: 100%;
-    background: var(--primary-color);
-}
-
-.dash-chart {
-    background: rgba(255, 255, 255, 0.035);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-sm);
-    padding: 12px;
-}
-
-.dash-chart-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    margin-bottom: 10px;
-}
-
-.dash-chart-title {
-    font-family: var(--font-heading);
-    font-size: 0.64rem;
-    letter-spacing: 1.6px;
-    text-transform: uppercase;
-    color: var(--text-muted);
-}
-
-.dash-chart svg {
-    width: 100%;
-    height: auto;
-    display: block;
-}
-
-/* ==========================================================================
-   14. LISTAS Y CHECKLISTS
+   12. LISTAS Y CHECKLISTS
    ========================================================================== */
 .checklist-container {
     max-width: 960px;
@@ -1820,52 +1279,7 @@ strong {
 }
 
 /* ==========================================================================
-   15. TABLA INSTITUCIONAL
-   ========================================================================== */
-.data-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 0.92rem;
-}
-
-.data-table caption {
-    text-align: left;
-    font-family: var(--font-heading);
-    font-size: 0.78rem;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: var(--text-dim);
-    padding-bottom: 12px;
-}
-
-.data-table th,
-.data-table td {
-    text-align: left;
-    padding: 14px 16px;
-    border-bottom: 1px solid var(--border-subtle);
-    vertical-align: top;
-}
-
-.data-table thead th {
-    font-family: var(--font-heading);
-    font-size: 0.72rem;
-    font-weight: 500;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: var(--text-dim);
-    background: var(--surface-1);
-}
-
-.data-table td {
-    color: var(--text-muted);
-}
-
-.data-table td strong {
-    color: #fff;
-}
-
-/* ==========================================================================
-   16. PÁGINAS ESPECÍFICAS
+   13. PÁGINAS ESPECÍFICAS
    ========================================================================== */
 
 /* ---- Requisitos ---- */
@@ -1922,16 +1336,25 @@ strong {
 
 .precio-bloque {
     display: flex;
-    align-items: baseline;
-    justify-content: center;
-    gap: 18px;
-    flex-wrap: wrap;
-    margin-top: 18px;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    margin-top: 24px;
+    margin-bottom: 16px;
+}
+
+.precio-label {
+    font-family: var(--font-heading);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 2.6px;
+    text-transform: uppercase;
+    color: var(--text-dim);
 }
 
 .price-tag {
     font-family: var(--font-heading);
-    font-size: clamp(2.3rem, 5vw, 3.2rem);
+    font-size: clamp(2.4rem, 5vw, 3.3rem);
     color: var(--primary-color);
     font-weight: 500;
     line-height: 1;
@@ -1955,107 +1378,6 @@ strong {
     color: var(--text-muted);
 }
 
-/* Bloque de reservación */
-.reservacion-block {
-    display: flex;
-    align-items: stretch;
-    background: linear-gradient(135deg, rgba(25, 20, 15, 0.98), rgba(10, 8, 5, 0.98));
-    border: 1px solid var(--primary-border);
-    border-radius: var(--radius-xl);
-    overflow: hidden;
-    margin-bottom: 26px;
-    box-shadow: var(--shadow-md);
-}
-
-.reservacion-left {
-    display: flex;
-    align-items: flex-start;
-    gap: 18px;
-    padding: 30px 34px;
-    flex: 1;
-}
-
-.reservacion-icon {
-    flex-shrink: 0;
-    width: 52px;
-    height: 52px;
-    background: var(--primary-soft);
-    border: 1px solid var(--primary-border);
-    border-radius: var(--radius-md);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--primary-color);
-}
-
-.reservacion-label {
-    font-family: var(--font-heading);
-    font-size: 0.76rem;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    color: var(--primary-color);
-    margin-bottom: 8px;
-}
-
-.reservacion-desc {
-    font-size: 0.92rem;
-    color: var(--text-muted);
-    line-height: 1.6;
-    margin-bottom: 14px;
-}
-
-.reservacion-monto {
-    font-family: var(--font-heading);
-    font-size: 2.3rem;
-    color: #fff;
-    line-height: 1;
-    font-variant-numeric: tabular-nums;
-}
-
-.reservacion-monto span {
-    font-size: 1rem;
-    color: var(--text-muted);
-    font-weight: 300;
-}
-
-.reservacion-divider {
-    width: 1px;
-    background: var(--border-subtle);
-    margin: 24px 0;
-}
-
-.reservacion-right {
-    padding: 30px 34px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    min-width: 320px;
-}
-
-.cuenta-label {
-    font-family: var(--font-heading);
-    font-size: 0.72rem;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    color: var(--primary-color);
-    margin-bottom: 6px;
-}
-
-.cuenta-banco {
-    font-size: 0.9rem;
-    color: var(--text-muted);
-    margin-bottom: 14px;
-}
-
-.cuenta-numero-row {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    background: rgba(0, 0, 0, 0.45);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-md);
-    padding: 13px 16px;
-}
 
 /* ---- Escuela ---- */
 .escuela-section {
@@ -2489,6 +1811,15 @@ strong {
     line-height: 1.55;
 }
 
+.plataforma-block {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    border: 1px solid var(--primary-border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.012));
+}
+
 .plataforma-block--escuela {
     grid-template-columns: 140px 1fr;
 }
@@ -2498,16 +1829,16 @@ strong {
     align-items: center;
     justify-content: center;
     padding: 40px 20px;
-    background: var(--primary-soft-2);
+    background: rgba(255, 102, 0, 0.05);
     border-right: 1px solid var(--primary-border);
 }
 
 .plataforma-icon-circle {
-    width: 78px;
-    height: 78px;
+    width: 72px;
+    height: 72px;
     border-radius: 50%;
-    background: var(--primary-soft);
-    border: 1px solid var(--primary-border);
+    background: rgba(255, 102, 0, 0.1);
+    border: 1px solid rgba(255, 102, 0, 0.28);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -2515,13 +1846,65 @@ strong {
 }
 
 .plataforma-body {
-    padding: 34px 36px;
+    padding: 30px 32px;
+}
+
+.plataforma-label {
+    font-family: var(--font-heading);
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 2.6px;
+    text-transform: uppercase;
+    color: var(--primary-color);
+    margin-bottom: 8px;
+}
+
+.plataforma-title {
+    font-family: var(--font-heading);
+    font-size: 1.35rem;
+    text-transform: uppercase;
+    letter-spacing: 1.4px;
+    color: #fff;
+    line-height: 1.2;
+    margin-bottom: 12px;
+}
+
+.plataforma-desc {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+    margin-bottom: 18px;
+    max-width: 70ch;
+}
+
+.plataforma-features {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
 }
 
 .plataforma-features--grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 10px;
+}
+
+.plat-feat {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 0.83rem;
+    color: var(--text-muted);
+    padding: 10px 12px;
+    background: var(--surface-1);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+}
+
+.plat-feat svg {
+    flex-shrink: 0;
+    margin-top: 2px;
+    color: var(--primary-color);
 }
 
 /* Niveles educativos */
@@ -3030,7 +2413,7 @@ strong {
 }
 
 /* ==========================================================================
-   17. PIE INSTITUCIONAL
+   14. PIE INSTITUCIONAL
    ========================================================================== */
 .site-footer {
     border-top: 1px solid var(--border-subtle);
@@ -3199,7 +2582,7 @@ strong {
 }
 
 /* ==========================================================================
-   18. ANIMACIONES
+   15. ANIMACIONES
    ========================================================================== */
 .fade-in {
     opacity: 0;
@@ -3236,25 +2619,12 @@ strong {
 }
 
 /* ==========================================================================
-   19. RESPONSIVE
+   16. RESPONSIVE
    ========================================================================== */
 @media (max-width: 1024px) {
     .grid-layout,
     .fisio-features-grid {
         grid-template-columns: repeat(2, 1fr);
-    }
-
-    .stat-row {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .timeline {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 12px 0;
-    }
-
-    .timeline-item {
-        padding-top: 24px;
     }
 
     .escuela-top-grid,
@@ -3264,15 +2634,6 @@ strong {
 
     .docs-grid {
         grid-template-columns: repeat(2, 1fr);
-    }
-
-    .plataforma-block {
-        grid-template-columns: 1fr;
-    }
-
-    .plataforma-info {
-        border-right: none;
-        border-bottom: 1px solid var(--border-subtle);
     }
 
     .plataforma-block--escuela {
@@ -3294,15 +2655,7 @@ strong {
 
 @media (max-width: 860px) {
     :root {
-        --header-h: 104px;
-    }
-
-    .topbar-inner {
-        justify-content: center;
-    }
-
-    .topbar-list {
-        display: none;
+        --header-h: 68px;
     }
 
     .nav-inner {
@@ -3372,47 +2725,33 @@ strong {
         overflow: hidden;
     }
 
-    .compare-grid {
+    .fichas {
         grid-template-columns: 1fr;
+        gap: 0;
     }
 
-    .datos-block {
-        grid-template-columns: 1fr;
+    .ficha {
+        padding: 0 0 18px;
     }
 
-    .datos-left {
-        border-right: none;
-        border-bottom: 1px solid var(--border-subtle);
+    .ficha + .ficha {
+        border-left: none;
+        border-top: 1px solid var(--border-subtle);
+        padding: 18px 0;
     }
 
-    .reservacion-block {
+    .pago-panel {
         flex-direction: column;
     }
 
-    .reservacion-left {
-        padding: 24px 20px;
-        flex-direction: column;
-        gap: 12px;
+    .pago-col {
+        padding: 22px 20px;
     }
 
-    .reservacion-divider {
+    .pago-divider {
         width: auto;
         height: 1px;
         margin: 0 20px;
-    }
-
-    .reservacion-right {
-        padding: 24px 20px;
-        min-width: unset;
-    }
-
-    .cuenta-numero {
-        font-size: 1rem;
-        letter-spacing: 1.5px;
-    }
-
-    .reservacion-monto {
-        font-size: 1.9rem;
     }
 
     .footer-grid {
@@ -3422,14 +2761,6 @@ strong {
 
     .footer-brand-block {
         grid-column: 1 / -1;
-    }
-
-    .dash-body {
-        grid-template-columns: 1fr;
-    }
-
-    .dash-side {
-        display: none;
     }
 }
 
@@ -3446,32 +2777,6 @@ strong {
 
     .benefits-list {
         grid-template-columns: 1fr;
-    }
-
-    .stat-row {
-        grid-template-columns: 1fr;
-    }
-
-    .timeline {
-        grid-template-columns: 1fr;
-    }
-
-    .timeline-item {
-        padding: 0 0 18px 26px;
-    }
-
-    .timeline-item::before {
-        top: 0;
-        bottom: 0;
-        left: 4px;
-        right: auto;
-        width: 1px;
-        height: auto;
-    }
-
-    .timeline-item::after {
-        top: 4px;
-        left: 0;
     }
 
     .niveles-row {
@@ -3548,12 +2853,8 @@ strong {
         height: 58px;
     }
 
-    .nota-apoyo {
-        padding: 16px 18px;
-    }
-
-    .dash-tiles {
-        grid-template-columns: 1fr;
+    .nota-breve {
+        padding: 15px 16px;
     }
 
     .footer-grid {
@@ -3657,10 +2958,6 @@ strong {
 
     .card-tag {
         font-size: 0.7rem;
-    }
-
-    .compare-card {
-        padding: 24px 20px;
     }
 
     .footer-bottom {
