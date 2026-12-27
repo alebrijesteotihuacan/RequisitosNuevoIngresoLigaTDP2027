@@ -49,6 +49,17 @@
         }
 
         var isOpen = false;
+        var drawerQuery = window.matchMedia('(max-width: 860px)');
+
+        /* El panel solo es 'inert' cuando está cerrado en modo cajón;
+           en escritorio el menú es visible y debe ser operable. */
+        function syncInert() {
+            if (drawerQuery.matches && !isOpen) {
+                drawer.setAttribute('inert', '');
+            } else {
+                drawer.removeAttribute('inert');
+            }
+        }
 
         function setMenu(open) {
             isOpen = open;
@@ -57,10 +68,9 @@
             hamburger.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
             overlay.setAttribute('data-open', String(open));
             document.body.classList.toggle('menu-open', open);
+            syncInert();
 
             if (open) {
-                drawer.removeAttribute('inert');
-
                 var focusFirst = function () {
                     var first = drawer.querySelector('a, button');
                     if (first) { first.focus(); }
@@ -68,12 +78,10 @@
 
                 focusFirst();
                 window.setTimeout(focusFirst, 60);
-            } else {
-                drawer.setAttribute('inert', '');
             }
         }
 
-        drawer.setAttribute('inert', '');
+        syncInert();
 
         hamburger.addEventListener('click', function () { setMenu(!isOpen); });
         overlay.addEventListener('click', function () { setMenu(false); });
@@ -107,7 +115,12 @@
 
         window.addEventListener('resize', function () {
             if (window.innerWidth > 860 && isOpen) { setMenu(false); }
+            syncInert();
         });
+
+        if (typeof drawerQuery.addEventListener === 'function') {
+            drawerQuery.addEventListener('change', syncInert);
+        }
     }
 
     /* ------------------------------------------------------------------
