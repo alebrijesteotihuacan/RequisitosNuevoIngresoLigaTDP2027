@@ -61,14 +61,21 @@
             }
         }
 
-        function setMenu(open) {
+        function setMenu(open, deferInert) {
             isOpen = open;
             drawer.setAttribute('data-open', String(open));
             hamburger.setAttribute('aria-expanded', String(open));
             hamburger.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
             overlay.setAttribute('data-open', String(open));
             document.body.classList.toggle('menu-open', open);
-            syncInert();
+
+            /* Al cerrar desde un enlace, el inert se aplica despues del clic:
+               aplicado durante el clic, cancelaria la navegacion. */
+            if (deferInert) {
+                window.setTimeout(syncInert, 0);
+            } else {
+                syncInert();
+            }
 
             if (open) {
                 var focusFirst = function () {
@@ -87,7 +94,7 @@
         overlay.addEventListener('click', function () { setMenu(false); });
 
         drawer.querySelectorAll('a').forEach(function (link) {
-            link.addEventListener('click', function () { setMenu(false); });
+            link.addEventListener('click', function () { setMenu(false, true); });
         });
 
         document.addEventListener('keydown', function (event) {
