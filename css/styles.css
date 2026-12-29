@@ -1685,7 +1685,6 @@ strong {
 }
 
 @media (max-width: 768px) {
-@media (max-width: 768px) {
     .grid-cards,
     .grid-2,
     .grid-3,
@@ -1748,7 +1747,7 @@ strong {
         grid-template-columns: 1fr;
         gap: 28px;
     }
-}
+
     .players {
         flex-wrap: nowrap;
         overflow-x: auto;
@@ -1804,5 +1803,79 @@ strong {
 
     .partners-logos img {
         height: 30px;
+    }
+}
+
+/* ==========================================================================
+    AJUSTES MOVIL: ESPACIADO, SIMETRIA Y LEGIBILIDAD
+    ========================================================================== */
+@media (max-width: 768px) {
+    .nav-links {
+        contain: layout;
+    }
+
+    .ficha + .ficha {
+        padding-left: 0;
+        border-left: 0;
+        border-top: 1px solid var(--rule);
+    }
+
+    .hero-grid {
+        gap: 28px;
+    }
+
+    .hero-side {
+        gap: 22px;
+    }
+
+    .label,
+    .tag,
+    .card-link,
+    .player-team,
+    .partners-label,
+    .footer-title,
+    .footer-legal p,
+    .footer-legal span {
+        font-size: 0.72rem;
+    }
+
+    .kicker,
+    .btn--small,
+    .copy-btn,
+    .badge,
+    .player-role,
+    .hero-data dt,
+    .footer-brand-sub,
+    .footer-contact strong,
+    .brand-sub {
+        font-size: 0.7rem;
+    }
+}
+
+@media (max-width: 560px) {
+    .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .hero-actions .btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .hero-badge {
+        width: 150px;
+    }
+
+    .hero-slogan {
+        max-width: 168px;
+    }
+
+    .pago-cell {
+        padding: 22px 18px;
+    }
+
+    .ficha {
+        padding-top: 16px;
     }
 }
