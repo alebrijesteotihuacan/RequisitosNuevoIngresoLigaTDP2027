@@ -881,6 +881,19 @@ strong {
     margin-bottom: 12px;
 }
 
+.banco-linea {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+}
+
+.banco-logo {
+    height: 20px;
+    width: auto;
+    flex: 0 0 auto;
+}
 .pago-clabe {
     display: flex;
     align-items: center;
